@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prosedur Pendaftaran Peserta — BPJS Kesehatan</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --green: #2D2E83;
+  --green-dark: #1B1464;
+  --green-light: #E8E9F5;
+  --green-mid: #3F47A8;
+  --accent: #00A651;
+  --teal: #1E88D8;
+  --gold: #F5A623;
+  --white: #FFFFFF;
+  --gray-50: #F8F9FA;
+  --gray-100: #F1F3F4;
+  --gray-200: #E9ECEF;
+  --gray-400: #ADB5BD;
+  --gray-600: #6C757D;
+  --gray-800: #343A40;
+  --text: #1A1F35;
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+body { font-family: 'Inter', sans-serif; color: var(--text); background: #fff; font-size: 15px; line-height: 1.6; }
+a { color: inherit; text-decoration: none; }
+
+/* TOPBAR */
+.topbar { background: var(--green-dark); color: rgba(255,255,255,0.85); font-size: 12px; padding: 6px 0; position: relative; z-index: 20; }
+.topbar-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: center; }
+.topbar-links { display: flex; gap: 20px; }
+.topbar-links a:hover { color: #fff; }
+.topbar-right { display: flex; gap: 16px; align-items: center; }
+.topbar-right a { display: flex; align-items: center; gap: 4px; }
+.topbar-right a:hover { color: #fff; }
+.lang-btn { background: rgba(255,255,255,0.15); border-radius: 4px; padding: 2px 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; }
+
+/* MARQUEE */
+.marquee-bar { background: var(--accent); color: #fff; overflow: hidden; white-space: nowrap; padding: 8px 0; font-size: 13px; font-weight: 500; position: relative; z-index: 15; }
+.marquee-inner { display: inline-block; padding-left: 100%; animation: marquee 35s linear infinite; }
+.marquee-inner span { padding: 0 60px; }
+.marquee-inner span::before { content: '⬥'; margin-right: 12px; opacity: 0.6; }
+@keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+
+/* NAVBAR */
+.navbar { background: var(--white); border-bottom: 1px solid var(--gray-200); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,111,60,0.06); }
+.navbar-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; height: 68px; gap: 20px; }
+.logo { display: flex; align-items: center; flex-shrink: 0; }
+.logo-img { height: 44px; width: auto; display: block; }
+.nav-menu { display: flex; gap: 2px; flex: 1; flex-wrap: wrap; }
+.nav-item { position: relative; }
+.nav-link { display: flex; align-items: center; gap: 4px; padding: 8px 12px; font-size: 13px; font-weight: 500; color: var(--gray-800); border-radius: 8px; transition: all 0.15s; white-space: nowrap; cursor: pointer; }
+.nav-link:hover, .nav-link.active { background: var(--green-light); color: var(--green); }
+.nav-link svg { width: 14px; height: 14px; transition: transform 0.2s; }
+.nav-item:hover .nav-link svg { transform: rotate(180deg); }
+.dropdown { position: absolute; top: calc(100% + 8px); left: 0; min-width: 220px; background: #fff; border: 1px solid var(--gray-200); border-radius: var(--radius); box-shadow: 0 12px 40px rgba(0,0,0,0.12); padding: 8px; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: all 0.2s; z-index: 200; }
+.nav-item:hover .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+.dropdown a { display: block; padding: 9px 14px; font-size: 13px; color: var(--gray-800); border-radius: 8px; transition: background 0.1s; }
+.dropdown a:hover { background: var(--green-light); color: var(--green); }
+.dropdown a.current { background: var(--green-light); color: var(--green); font-weight: 600; }
+.nav-actions { display: flex; align-items: center; gap: 10px; margin-left: auto; flex-shrink: 0; }
+.btn-search { width: 38px; height: 38px; border: 1px solid var(--gray-200); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--gray-600); cursor: pointer; transition: all 0.15s; }
+.btn-search:hover { border-color: var(--green); color: var(--green); background: var(--green-light); }
+.btn-search svg { width: 18px; height: 18px; }
+
+/* PAGE HERO */
+.page-hero { background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 60%, var(--green-mid) 100%); color: #fff; padding: 56px 24px 72px; position: relative; overflow: hidden; }
+.page-hero::before { content: ''; position: absolute; top: -120px; right: -120px; width: 460px; height: 460px; border-radius: 50%; background: rgba(255,255,255,0.04); pointer-events: none; }
+.page-hero::after { content: ''; position: absolute; bottom: -80px; left: -80px; width: 280px; height: 280px; border-radius: 50%; background: rgba(0,166,81,0.08); pointer-events: none; }
+.page-hero-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+.breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(255,255,255,0.75); margin-bottom: 20px; flex-wrap: wrap; }
+.breadcrumb a:hover { color: #fff; text-decoration: underline; }
+.breadcrumb-sep { color: rgba(255,255,255,0.4); }
+.eyebrow { display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); border-radius: 100px; padding: 5px 14px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 16px; color: #B8E5C5; }
+.page-hero h1 { font-size: 38px; font-weight: 800; line-height: 1.2; margin-bottom: 14px; letter-spacing: -0.5px; max-width: 760px; }
+.page-hero .lead { font-size: 16px; color: rgba(255,255,255,0.88); line-height: 1.7; max-width: 680px; }
+
+/* PAGE BODY */
+.page-wrap { max-width: 1200px; margin: 0 auto; padding: 56px 24px 64px; display: grid; grid-template-columns: 1fr 300px; gap: 48px; }
+.content h2 { font-size: 22px; font-weight: 700; color: var(--green-dark); margin: 36px 0 14px; letter-spacing: -0.3px; }
+.content h2:first-child { margin-top: 0; }
+.content h3 { font-size: 17px; font-weight: 700; color: var(--green); margin: 24px 0 10px; }
+.content p { margin-bottom: 14px; color: #3A3F55; line-height: 1.75; }
+.content ul, .content ol { margin: 0 0 16px 22px; }
+.content li { margin-bottom: 6px; color: #3A3F55; line-height: 1.7; }
+.content ul li::marker { color: var(--accent); }
+.content strong { color: var(--green-dark); }
+.content a.inline { color: var(--green); font-weight: 600; text-decoration: underline; }
+
+.info-card { background: var(--green-light); border-left: 4px solid var(--green); border-radius: 10px; padding: 18px 22px; margin: 24px 0; }
+.info-card-title { font-weight: 700; color: var(--green-dark); margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+.info-card-title svg { width: 18px; height: 18px; stroke: var(--green); }
+.info-card p { margin: 0; font-size: 14px; }
+
+.note-warn { background: #FFF7E8; border-left: 4px solid var(--gold); border-radius: 10px; padding: 18px 22px; margin: 24px 0; }
+.note-warn-title { font-weight: 700; color: #8A5A05; margin-bottom: 6px; }
+.note-warn p { margin: 0; font-size: 14px; color: #6B4504; }
+
+.step-list { counter-reset: step; list-style: none; margin: 18px 0; padding: 0; }
+.step-list li { counter-increment: step; padding: 18px 20px 18px 64px; background: #fff; border: 1px solid var(--gray-200); border-radius: 10px; margin-bottom: 10px; position: relative; transition: all 0.15s; }
+.step-list li:hover { border-color: var(--green); box-shadow: 0 4px 16px rgba(45,46,131,0.08); }
+.step-list li::before { content: counter(step); position: absolute; left: 18px; top: 18px; width: 32px; height: 32px; background: var(--green); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+.step-list li strong { display: block; color: var(--green-dark); margin-bottom: 4px; }
+.step-list li span { font-size: 14px; color: #555; }
+
+.table-doc { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14px; background: #fff; border: 1px solid var(--gray-200); border-radius: 10px; overflow: hidden; }
+.table-doc th, .table-doc td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--gray-200); }
+.table-doc th { background: var(--green-light); color: var(--green-dark); font-weight: 700; font-size: 13px; }
+.table-doc tr:last-child td { border-bottom: none; }
+.table-doc tr:hover td { background: var(--gray-50); }
+
+.cta-box { background: linear-gradient(135deg, var(--green) 0%, var(--green-mid) 100%); color: #fff; padding: 28px 32px; border-radius: 14px; margin: 32px 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; box-shadow: 0 10px 30px rgba(45,46,131,0.18); }
+.cta-box h3 { color: #fff; margin: 0 0 4px; font-size: 18px; }
+.cta-box p { margin: 0; color: rgba(255,255,255,0.88); font-size: 14px; }
+.cta-btn { background: #fff; color: var(--green); padding: 11px 22px; border-radius: 8px; font-weight: 700; font-size: 14px; white-space: nowrap; transition: all 0.15s; }
+.cta-btn:hover { background: var(--green-light); transform: translateY(-1px); }
+
+.faq-item { border-bottom: 1px solid var(--gray-200); padding: 18px 0; }
+.faq-item summary { font-weight: 600; color: var(--green-dark); cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: '+'; color: var(--green); font-size: 22px; font-weight: 400; flex-shrink: 0; }
+.faq-item[open] summary::after { content: '−'; }
+.faq-item p { margin-top: 10px; font-size: 14px; color: #555; }
+
+.doc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin: 20px 0; }
+.doc-card { background: #fff; border: 1px solid var(--gray-200); border-radius: 12px; padding: 18px; transition: all 0.15s; display: flex; gap: 12px; align-items: flex-start; }
+.doc-card:hover { border-color: var(--green); box-shadow: 0 6px 18px rgba(45,46,131,0.1); transform: translateY(-2px); }
+.doc-card-icon { width: 38px; height: 38px; background: var(--green-light); color: var(--green); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.doc-card-icon svg { width: 18px; height: 18px; }
+.doc-card-title { font-weight: 700; font-size: 14px; color: var(--green-dark); margin-bottom: 4px; }
+.doc-card-meta { font-size: 12px; color: var(--gray-600); }
+
+.news-list { display: flex; flex-direction: column; gap: 16px; margin: 20px 0; }
+.news-item { display: grid; grid-template-columns: 140px 1fr; gap: 18px; padding: 16px; background: #fff; border: 1px solid var(--gray-200); border-radius: 12px; transition: all 0.15s; }
+.news-item:hover { border-color: var(--green); box-shadow: 0 6px 18px rgba(45,46,131,0.08); }
+.news-thumb { background: linear-gradient(135deg, var(--green-mid), var(--green)); border-radius: 8px; aspect-ratio: 16/10; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.4); font-size: 36px; }
+.news-meta { font-size: 12px; color: var(--gray-600); margin-bottom: 6px; }
+.news-title { font-weight: 700; color: var(--green-dark); margin-bottom: 6px; font-size: 15px; line-height: 1.4; }
+.news-excerpt { font-size: 13px; color: #555; line-height: 1.55; }
+
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 24px 0; }
+.contact-card { background: #fff; border: 1px solid var(--gray-200); border-radius: 12px; padding: 22px; text-align: center; }
+.contact-card-icon { width: 52px; height: 52px; background: var(--green-light); color: var(--green); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; }
+.contact-card-icon svg { width: 24px; height: 24px; }
+.contact-card h4 { color: var(--green-dark); margin-bottom: 6px; font-size: 15px; }
+.contact-card p { font-size: 13px; margin: 0; color: var(--gray-600); }
+.contact-card .big { font-size: 22px; font-weight: 800; color: var(--green); margin: 4px 0; }
+
+/* SIDEBAR */
+.sidebar { position: sticky; top: 88px; align-self: start; }
+.side-card { background: #fff; border: 1px solid var(--gray-200); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+.side-card h4 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--gray-600); margin-bottom: 14px; }
+.side-card ul { list-style: none; padding: 0; margin: 0; }
+.side-card li { margin-bottom: 2px; }
+.side-card a { display: flex; align-items: center; gap: 8px; padding: 9px 12px; font-size: 13.5px; color: var(--gray-800); border-radius: 8px; transition: all 0.15s; }
+.side-card a:hover { background: var(--green-light); color: var(--green); }
+.side-card a.active { background: var(--green); color: #fff; font-weight: 600; }
+.side-card a svg { width: 14px; height: 14px; flex-shrink: 0; opacity: 0.6; }
+.side-help { background: linear-gradient(135deg, var(--green) 0%, var(--green-mid) 100%); color: #fff; padding: 22px; border-radius: 12px; }
+.side-help h4 { color: rgba(255,255,255,0.8); margin-bottom: 10px; }
+.side-help p { font-size: 13px; color: rgba(255,255,255,0.88); margin-bottom: 14px; line-height: 1.6; }
+.side-help-num { font-size: 24px; font-weight: 800; margin-bottom: 4px; letter-spacing: -0.5px; }
+.side-help-label { font-size: 12px; color: rgba(255,255,255,0.7); }
+
+/* FOOTER */
+footer { background: var(--green-dark); color: rgba(255,255,255,0.6); padding: 48px 24px 24px; margin-top: 0; }
+.footer-inner { max-width: 1200px; margin: 0 auto; }
+.footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.footer-brand .logo-img { height: 50px; filter: brightness(0) invert(1); opacity: 0.95; }
+.footer-brand p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.7; margin: 16px 0; }
+.footer-socials { display: flex; gap: 10px; }
+.social-btn { width: 36px; height: 36px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
+.social-btn svg { width: 16px; height: 16px; fill: #fff; }
+.social-btn:hover { background: var(--accent); }
+.footer-col h4 { color: #fff; font-size: 14px; margin-bottom: 14px; font-weight: 700; }
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 8px; }
+.footer-col li a { font-size: 13px; color: rgba(255,255,255,0.7); transition: color 0.15s; }
+.footer-col li a:hover { color: #fff; }
+.footer-bottom { padding-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.footer-copy { font-size: 12px; color: rgba(255,255,255,0.45); }
+.footer-links { display: flex; gap: 20px; }
+.footer-links a { font-size: 12px; color: rgba(255,255,255,0.45); }
+.footer-links a:hover { color: rgba(255,255,255,0.8); }
+
+@media (max-width: 960px) {
+  .page-wrap { grid-template-columns: 1fr; }
+  .sidebar { position: static; }
+  .nav-menu { display: none; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .page-hero h1 { font-size: 28px; }
+  .news-item { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .footer-top { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-links">
+      <a href="tentang.html">Tentang BPJS</a>
+      <a href="#">Karir</a>
+      <a href="berita-jamkesnews.html">Berita</a>
+      <a href="kontak.html">Kontak</a>
+    </div>
+    <div class="topbar-right">
+      <a href="#">☎ 165</a>
+      <a href="#"><span class="lang-btn">ID</span></a>
+      <a href="#"><span class="lang-btn">EN</span></a>
+    </div>
+  </div>
+</div>
+<div class="marquee-bar" role="marquee" aria-label="Pengumuman berjalan">
+  <div class="marquee-inner">
+    <span>Iuran BPJS Kesehatan per 1 Januari 2024: Kelas I Rp 150.000 · Kelas II Rp 100.000 · Kelas III Rp 35.000</span>
+    <span>Pendaftaran peserta JKN-KIS kini bisa dilakukan melalui aplikasi Mobile JKN</span>
+    <span>Pelayanan kesehatan di seluruh Puskesmas dan Rumah Sakit yang bekerja sama dengan BPJS Kesehatan</span>
+    <span>Iuran BPJS Kesehatan per 1 Januari 2024: Kelas I Rp 150.000 · Kelas II Rp 100.000 · Kelas III Rp 35.000</span>
+    <span>Pendaftaran peserta JKN-KIS kini bisa dilakukan melalui aplikasi Mobile JKN</span>
+    <span>Pelayanan kesehatan di seluruh Puskesmas dan Rumah Sakit yang bekerja sama dengan BPJS Kesehatan</span>
+  </div>
+</div>
+
+<nav class="navbar" role="navigation" aria-label="Navigasi utama">
+  <div class="navbar-inner">
+    <a href="index.html" class="logo">
+      <img src="logo-bpjs.png" alt="BPJS Kesehatan" class="logo-img">
+    </a>
+    <div class="nav-menu">
+        <div class="nav-item">
+          <a href="#" class="nav-link active">
+            Jaminan Kesehatan
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+          </a>
+          <div class="dropdown">
+            <a href="jk-peserta.html">Peserta</a>
+            <a href="jk-manfaat.html">Manfaat</a>
+            <a href="jk-iuran.html">Iuran</a>
+            <a href="jk-prosedur-pendaftaran.html" class="current">Prosedur Pendaftaran</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="#" class="nav-link">
+            Layanan
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+          </a>
+          <div class="dropdown">
+            <a href="lay-alamat-bpjs.html">Alamat BPJS Kesehatan</a>
+            <a href="lay-autodebit.html">Layanan Autodebit</a>
+            <a href="lay-rehabilitasi.html">Program Rehabilitasi</a>
+            <a href="lay-program-peserta.html">Program Peserta</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="#" class="nav-link">
+            Informasi Publik
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+          </a>
+          <div class="dropdown">
+            <a href="ip-berkala.html">Diumumkan Secara Berkala</a>
+            <a href="ip-setiap-saat.html">Tersedia Setiap Saat</a>
+            <a href="ip-serta-merta.html">Diumumkan Serta Merta</a>
+            <a href="ip-dikecualikan.html">Yang Dikecualikan</a>
+            <a href="ip-good-governance.html">Good Governance</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="#" class="nav-link">
+            Berita
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+          </a>
+          <div class="dropdown">
+            <a href="berita-jamkesnews.html">Jamkesnews</a>
+            <a href="berita-video-foto.html">Video dan Foto</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="#" class="nav-link">
+            Tautan
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+          </a>
+          <div class="dropdown" style="min-width:260px;">
+            <a href="tautan-eppid.html">e-PPID</a>
+            <a href="tautan-elhkpn.html">e-LHKPN</a>
+            <a href="tautan-edabu.html">e-DABU</a>
+            <a href="tautan-layanan-faskes.html">Layanan Fasilitas Kesehatan</a>
+            <a href="tautan-pendaftaran-faskes.html">Layanan Pendaftaran Faskes</a>
+            <a href="tautan-monitor-faskes.html">Layanan Monitor Pendaftaran Faskes</a>
+            <a href="tautan-manual-mobile-jkn.html">User Manual Mobile JKN</a>
+            <a href="tautan-skrining-mental.html">Skrining Kesehatan Mental</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="kontak.html" class="nav-link">Kontak</a>
+        </div>
+    </div>
+    <div class="nav-actions">
+      <div class="btn-search" aria-label="Cari">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb">
+      <a href="index.html">Beranda</a>
+      <span class="breadcrumb-sep">›</span>
+      <span>Jaminan Kesehatan</span>
+      <span class="breadcrumb-sep">›</span>
+      <span style="color:#fff;">Prosedur Pendaftaran Peserta</span>
+    </div>
+    <div class="eyebrow">Jaminan Kesehatan</div>
+    <h1>Prosedur Pendaftaran Peserta</h1>
+    <p class="lead">Panduan lengkap mendaftar sebagai peserta JKN-KIS — dari persiapan dokumen, langkah-langkah, hingga aktivasi kepesertaan.</p>
+  </div>
+</section>
+
+<div class="page-wrap">
+  <div class="content">
+
+<h2>Pilihan Cara Mendaftar</h2>
+<p>BPJS Kesehatan menyediakan beberapa kanal pendaftaran agar memudahkan masyarakat:</p>
+<ul>
+  <li><strong>Mobile JKN</strong> — paling cepat & praktis</li>
+  <li><strong>Pandawa (WhatsApp)</strong> — nomor PANDAWA per wilayah</li>
+  <li><strong>Care Center 165</strong> — pendaftaran via telepon</li>
+  <li><strong>Kantor Cabang BPJS</strong> — tatap muka langsung</li>
+  <li><strong>Mall Pelayanan Publik</strong> — di beberapa kota</li>
+</ul>
+
+<h2>Dokumen Persyaratan</h2>
+<table class="table-doc">
+  <thead><tr><th>Dokumen</th><th>Keterangan</th></tr></thead>
+  <tbody>
+    <tr><td>Kartu Keluarga (KK)</td><td>Asli & fotokopi seluruh anggota</td></tr>
+    <tr><td>e-KTP</td><td>Anggota usia ≥ 17 tahun</td></tr>
+    <tr><td>Akta Kelahiran</td><td>Anggota usia &lt; 17 tahun</td></tr>
+    <tr><td>Buku rekening bank</td><td>BNI, BRI, BCA, Mandiri, BTN — untuk autodebit</td></tr>
+    <tr><td>Pas foto 3×4</td><td>1 lembar / anggota (kecuali balita)</td></tr>
+    <tr><td>NPWP</td><td>Opsional</td></tr>
+    <tr><td>Nomor HP & Email</td><td>Aktif, untuk verifikasi</td></tr>
+  </tbody>
+</table>
+
+<h2>Langkah Pendaftaran via Mobile JKN</h2>
+<ol class="step-list">
+  <li><strong>Unduh Aplikasi Mobile JKN</strong><span>Tersedia di App Store dan Google Play Store secara gratis.</span></li>
+  <li><strong>Pilih "Pendaftaran Peserta Baru"</strong><span>Setujui syarat & ketentuan yang berlaku.</span></li>
+  <li><strong>Masukkan NIK e-KTP</strong><span>Sistem menarik data otomatis dari Dukcapil.</span></li>
+  <li><strong>Lengkapi Data Keluarga</strong><span>Pilih anggota KK yang ingin didaftarkan.</span></li>
+  <li><strong>Pilih Faskes Tingkat Pertama</strong><span>Puskesmas, klinik, atau dokter praktik di sekitar tempat tinggal.</span></li>
+  <li><strong>Pilih Kelas Perawatan</strong><span>Kelas 1, 2, atau 3 — seluruh anggota harus pada kelas yang sama.</span></li>
+  <li><strong>Verifikasi Email & No HP</strong><span>Kode OTP dikirim ke email dan nomor terdaftar.</span></li>
+  <li><strong>Bayar Iuran Pertama</strong><span>Melalui kanal pembayaran yang tersedia.</span></li>
+  <li><strong>Tunggu Aktivasi 14 Hari</strong><span>Setelah 14 hari kalender, status aktif & dapat menggunakan layanan.</span></li>
+</ol>
+
+<div class="note-warn">
+  <div class="note-warn-title">⚠ Perhatikan</div>
+  <p>Jika dalam 14 hari aktivasi peserta menggunakan layanan kesehatan, BPJS belum menjamin. Hanya kondisi gawat darurat yang dapat ditanggung.</p>
+</div>
+
+<h2>Pendaftaran via Kantor Cabang</h2>
+<ol class="step-list">
+  <li><strong>Datang ke Kantor Cabang</strong><span>Membawa seluruh dokumen persyaratan asli & fotokopi.</span></li>
+  <li><strong>Ambil Nomor Antrian</strong><span>Pilih jenis layanan "Pendaftaran Baru".</span></li>
+  <li><strong>Isi Formulir DIP</strong><span>Daftar Isian Peserta — disediakan petugas.</span></li>
+  <li><strong>Verifikasi Petugas</strong><span>Petugas memeriksa kelengkapan & memasukkan data.</span></li>
+  <li><strong>Terima Virtual Account</strong><span>Untuk pembayaran iuran pertama.</span></li>
+  <li><strong>Bayar di Bank/Channel Lain</strong><span>Maksimal 30 hari sejak pendaftaran.</span></li>
+</ol>
+
+<h2>Setelah Pendaftaran Berhasil</h2>
+<ul>
+  <li>e-ID langsung tersedia di Mobile JKN setelah pembayaran</li>
+  <li>Kartu fisik dapat diambil di Kantor Cabang (opsional)</li>
+  <li>Aktif setelah 14 hari kalender sejak pembayaran iuran pertama</li>
+  <li>Dapat langsung digunakan di FKTP terdaftar setelah aktif</li>
+</ul>
+
+<div class="cta-box">
+  <div><h3>Mulai Daftar Sekarang</h3><p>Pendaftaran via Mobile JKN hanya butuh 15 menit.</p></div>
+  <a href="#" class="cta-btn">Unduh Mobile JKN →</a>
+</div>
+
+  </div>
+  <aside class="sidebar">
+    <div class="side-card">
+      <h4>Jaminan Kesehatan</h4>
+      <ul>
+        <li><a href="jk-peserta.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>Peserta</a></li>
+        <li><a href="jk-manfaat.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>Manfaat</a></li>
+        <li><a href="jk-iuran.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>Iuran</a></li>
+        <li><a href="jk-prosedur-pendaftaran.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>Prosedur Pendaftaran</a></li>
+      </ul>
+    </div>
+    <div class="side-help">
+      <h4>Butuh Bantuan?</h4>
+      <p>Care Center BPJS Kesehatan siap melayani Anda 24 jam setiap hari.</p>
+      <div class="side-help-num">165</div>
+      <div class="side-help-label">24 jam · pulsa lokal</div>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo" style="margin-bottom:14px;">
+          <img src="logo-bpjs.png" alt="BPJS Kesehatan" class="logo-img">
+        </div>
+        <p>Menyelenggarakan program jaminan kesehatan untuk memberikan perlindungan kesehatan kepada seluruh rakyat Indonesia agar dapat memenuhi kebutuhan dasar kesehatan.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+          <a href="#" class="social-btn" aria-label="Twitter/X"><svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg></a>
+          <a href="#" class="social-btn" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="#" class="social-btn" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.95C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.5C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#1B1464"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Jaminan Kesehatan</h4>
+        <ul>
+          <li><a href="jk-peserta.html">Peserta</a></li>
+          <li><a href="jk-manfaat.html">Manfaat</a></li>
+          <li><a href="jk-iuran.html">Iuran</a></li>
+          <li><a href="jk-prosedur-pendaftaran.html">Prosedur Pendaftaran</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Layanan</h4>
+        <ul>
+          <li><a href="lay-alamat-bpjs.html">Alamat BPJS</a></li>
+          <li><a href="lay-autodebit.html">Autodebit</a></li>
+          <li><a href="lay-rehabilitasi.html">Program Rehabilitasi</a></li>
+          <li><a href="lay-program-peserta.html">Program Peserta</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Informasi</h4>
+        <ul>
+          <li><a href="ip-berkala.html">Informasi Berkala</a></li>
+          <li><a href="ip-good-governance.html">Good Governance</a></li>
+          <li><a href="berita-jamkesnews.html">Jamkesnews</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 BPJS Kesehatan — Badan Penyelenggara Jaminan Sosial Kesehatan Republik Indonesia</div>
+      <div class="footer-links">
+        <a href="#">Kebijakan Privasi</a>
+        <a href="#">Syarat &amp; Ketentuan</a>
+        <a href="#">Sitemap</a>
+        <a href="#">Aksesibilitas</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
